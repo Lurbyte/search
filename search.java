@@ -23,7 +23,8 @@ public static void main(String[] args) {
       if (ignoreCase) {
         data = data.toLowerCase();
       }
-      if (data.indexOf(pattern) != -1) {
+
+      if (data.indexOf(pattern) > -1) {
         System.out.println(data);
       }
 
