@@ -20,11 +20,22 @@ public static void main(String[] args) {
   try (Scanner myReader = new Scanner(content)) {
     while (myReader.hasNextLine()) {
       String data = myReader.nextLine();
+      boolean match = false;
+
       if (ignoreCase) {
-        data = data.toLowerCase();
+        String t1 = pattern.toLowerCase();
+        String t2 = data.toLowerCase();
+
+        if (t2.indexOf(t1) > -1) {
+          match = true;
+        }
       }
 
-      if (data.indexOf(pattern) > -1) {
+      else if (data.indexOf(pattern) > -1) {
+        match = true;
+      }
+
+      if (match) {
         System.out.println(data);
       }
 
